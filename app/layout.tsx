@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
+import AnalyticsConsent from "./AnalyticsConsent";
 import { withBasePath } from "./asset-path";
 import "./globals.css";
 
@@ -43,6 +44,7 @@ export default function RootLayout({
         }
       >
         {children}
+        <AnalyticsConsent />
       </body>
     </html>
   );
