@@ -1,6 +1,7 @@
 import ExperienceSection from "./ExperienceSection";
 import ProjectsSection from "./ProjectsSection";
 import EducationSection from "./EducationSection";
+import TrackedLink from "./TrackedLink";
 import { withBasePath } from "./asset-path";
 
 const proofPoints = [
@@ -77,14 +78,16 @@ export default function Home() {
             <a className="button button-primary" href="#experience">
               Explore my work
             </a>
-            <a
+            <TrackedLink
               className="button button-secondary"
               href={withBasePath("/documents/pradhyumna-generic-cv.pdf")}
               target="_blank"
               rel="noreferrer"
+              eventName="cv_click"
+              eventParameters={{ placement: "hero" }}
             >
               Generic CV
-            </a>
+            </TrackedLink>
             </div>
 
             <div className="proof-strip" aria-label="Profile highlights">
@@ -241,44 +244,57 @@ export default function Home() {
         </p>
         <div className="contact-grid">
           <div className="contact-details" aria-label="Contact details">
-            <a href="mailto:pradhyumna.ravikumar@gmail.com">
+            <TrackedLink
+              href="mailto:pradhyumna.ravikumar@gmail.com"
+              eventName="contact_click"
+              eventParameters={{ contact_method: "email" }}
+            >
               <span>Email</span>
               <strong>pradhyumna.ravikumar@gmail.com</strong>
-            </a>
-            <a
+            </TrackedLink>
+            <TrackedLink
               href="https://www.linkedin.com/in/pradhyumna-dr/"
               target="_blank"
               rel="noreferrer"
+              eventName="contact_click"
+              eventParameters={{ contact_method: "linkedin" }}
             >
               <span>LinkedIn</span>
               <strong>linkedin.com/in/pradhyumna-dr</strong>
-            </a>
-            <a href="tel:+46767474435">
+            </TrackedLink>
+            <TrackedLink
+              href="tel:+46767474435"
+              eventName="contact_click"
+              eventParameters={{ contact_method: "phone" }}
+            >
               <span>Phone</span>
               <strong>+46 76 747 44 35</strong>
-            </a>
-            <a
+            </TrackedLink>
+            <TrackedLink
               href={withBasePath("/documents/pradhyumna-generic-cv.pdf")}
               target="_blank"
               rel="noreferrer"
+              eventName="cv_click"
+              eventParameters={{ placement: "contact" }}
             >
               <span>Generic CV</span>
               <strong>View or download PDF</strong>
-            </a>
+            </TrackedLink>
           </div>
 
           <div className="contact-availability">
             <span>Location & availability</span>
             <p>Based in Sweden · Open to opportunities across Europe</p>
             <div className="contact-actions">
-              <a
+              <TrackedLink
                 className="button button-primary"
                 href="https://calendly.com/pradhyumna-ravikumar/20min"
                 target="_blank"
                 rel="noreferrer"
+                eventName="calendly_click"
               >
                 Got 20 minutes? Let’s talk energy.
-              </a>
+              </TrackedLink>
               <a className="button button-secondary" href="#top">Back to top</a>
             </div>
           </div>
