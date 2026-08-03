@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
+import { withBasePath } from "./asset-path";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -20,8 +22,8 @@ export const metadata: Metadata = {
     "codex-preview": "development",
   },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: withBasePath("/favicon.svg"),
+    shortcut: withBasePath("/favicon.svg"),
   },
 };
 
@@ -34,6 +36,11 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        style={
+          {
+            "--forest-image": `url("${withBasePath("/images/forest-hero.png")}")`,
+          } as CSSProperties
+        }
       >
         {children}
       </body>

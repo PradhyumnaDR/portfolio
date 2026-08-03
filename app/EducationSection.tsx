@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { withBasePath } from "./asset-path";
 
 type EducationItem = {
   id: string;
@@ -161,7 +162,7 @@ const educationItems: EducationItem[] = [
       },
       {
         label: "View bachelor’s transcript",
-        href: "/documents/pradhyumna-bachelor-transcript.pdf",
+        href: withBasePath("/documents/pradhyumna-bachelor-transcript.pdf"),
       },
     ],
   },

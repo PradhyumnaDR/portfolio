@@ -44,7 +44,7 @@ a {
 
 .hero-image {
   z-index: -2;
-  background: url("/images/forest-hero.png") center / cover no-repeat;
+  background: var(--forest-image) center / cover no-repeat;
   animation: forest-drift 18s ease-in-out infinite alternate;
 }
 
@@ -1815,7 +1815,7 @@ h1 {
   padding: clamp(6rem, 11vw, 11rem) max(4.8vw, 24px) 3rem;
   background:
     linear-gradient(rgba(5, 31, 23, 0.88), rgba(5, 31, 23, 0.97)),
-    url("/images/forest-hero.png") center 65% / cover no-repeat;
+    var(--forest-image) center 65% / cover no-repeat;
 }
 
 .contact-section h2 {

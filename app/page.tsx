@@ -1,6 +1,7 @@
 import ExperienceSection from "./ExperienceSection";
 import ProjectsSection from "./ProjectsSection";
 import EducationSection from "./EducationSection";
+import { withBasePath } from "./asset-path";
 
 const proofPoints = [
   "KTH + Politecnico di Torino",
@@ -66,7 +67,7 @@ export default function Home() {
 
           <figure className="hero-portrait">
             <img
-              src="/images/pradhyumna-profile.jpg"
+              src={withBasePath("/images/pradhyumna-profile.jpg")}
               alt="Pradhyumna smiling outdoors"
             />
           </figure>
@@ -78,7 +79,7 @@ export default function Home() {
             </a>
             <a
               className="button button-secondary"
-              href="/documents/pradhyumna-generic-cv.pdf"
+              href={withBasePath("/documents/pradhyumna-generic-cv.pdf")}
               target="_blank"
               rel="noreferrer"
             >
@@ -119,7 +120,7 @@ export default function Home() {
 
           <figure className="about-photo">
             <img
-              src="/images/pradhyumna-mountain.jpeg"
+              src={withBasePath("/images/pradhyumna-mountain.jpeg")}
               alt="Pradhyumna sitting cross-legged on a mountain rock"
             />
             <figcaption>A serious attempt at finding balance.</figcaption>
@@ -257,7 +258,7 @@ export default function Home() {
               <strong>+46 76 747 44 35</strong>
             </a>
             <a
-              href="/documents/pradhyumna-generic-cv.pdf"
+              href={withBasePath("/documents/pradhyumna-generic-cv.pdf")}
               target="_blank"
               rel="noreferrer"
             >

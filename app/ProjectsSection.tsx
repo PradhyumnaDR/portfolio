@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { withBasePath } from "./asset-path";
 
 type ProjectCategory = "thesis" | "academic" | "venture";
 
@@ -72,7 +73,7 @@ const projects: Project[] = [
       "Data harmonisation",
       "Environmental hotspot analysis",
     ],
-    report: "/documents/pradhyumna-master-thesis.pdf",
+    report: withBasePath("/documents/pradhyumna-master-thesis.pdf"),
   },
   {
     number: "02",
@@ -94,17 +95,17 @@ const projects: Project[] = [
     skills: ["HOMER Pro", "ArcGIS", "Hybrid systems", "Hydrogen", "Demand modelling", "Techno-economic analysis", "Excel"],
     visuals: [
       {
-        src: "/images/projects-v2/aru-dobo-suitability.jpg",
+        src: withBasePath("/images/projects-v2/aru-dobo-suitability.jpg"),
         alt: "Local and regional site-suitability maps for Dobo on Wamar Island",
         caption: "(a) Suitability map of Dobo on Wamar Island, showing local variations; (b) broader regional map showing the spatial distribution of potential sites.",
       },
       {
-        src: "/images/projects-v2/aru-tanimbar-suitability.jpg",
+        src: withBasePath("/images/projects-v2/aru-tanimbar-suitability.jpg"),
         alt: "Local and regional site-suitability maps for Tanimbar",
         caption: "(a) Suitability map of Tanimbar, showing local variations; (b) broader regional map showing the spatial distribution of potential sites.",
       },
       {
-        src: "/images/projects-v2/aru-hybrid-system.png",
+        src: withBasePath("/images/projects-v2/aru-hybrid-system.png"),
         alt: "Schematic of the proposed photovoltaic, battery and hydrogen energy system",
         caption: "Schematic of the proposed hybrid energy system.",
       },
@@ -130,32 +131,32 @@ const projects: Project[] = [
     skills: ["Industrial decarbonisation", "Battery recycling", "Energy audit", "Heat recovery", "CCUS", "Techno-economic analysis"],
     visuals: [
       {
-        src: "/images/projects-v2/saft-solutions.jpg",
+        src: withBasePath("/images/projects-v2/saft-solutions.jpg"),
         alt: "Proposed decarbonisation solutions for the SAFT battery-recycling process",
         caption: "Proposed decarbonisation pathways for the battery-recycling process.",
       },
       {
-        src: "/images/projects-v3/saft-plasma-white.png",
+        src: withBasePath("/images/projects-v3/saft-plasma-white.png"),
         alt: "Multicriteria evaluation of plasma-reactor technology",
         caption: "Multicriteria evaluation of plasma-reactor technology for propane replacement.",
       },
       {
-        src: "/images/projects-v3/saft-microwave-white.png",
+        src: withBasePath("/images/projects-v3/saft-microwave-white.png"),
         alt: "Multicriteria evaluation of microwave and electromagnetic heating",
         caption: "Multicriteria evaluation of microwave and electromagnetic heating for propane replacement.",
       },
       {
-        src: "/images/projects-v3/saft-fluidised-bed-white.png",
+        src: withBasePath("/images/projects-v3/saft-fluidised-bed-white.png"),
         alt: "Multicriteria evaluation of a fluidised-bed boiler",
         caption: "Multicriteria evaluation of a fluidised-bed boiler for propane replacement.",
       },
       {
-        src: "/images/projects-v3/saft-induction-white.png",
+        src: withBasePath("/images/projects-v3/saft-induction-white.png"),
         alt: "Multicriteria evaluation of induction heating",
         caption: "Multicriteria evaluation of induction heating for propane replacement.",
       },
       {
-        src: "/images/projects-v2/saft-facility-visit.jpg",
+        src: withBasePath("/images/projects-v2/saft-facility-visit.jpg"),
         alt: "Project team visiting the SAFT battery facility in Oskarshamn, Sweden",
         caption: "Team visit to the SAFT battery facility in Oskarshamn, Sweden.",
       },
@@ -180,7 +181,7 @@ const projects: Project[] = [
     skills: ["Battery sizing", "LFP batteries", "Solar PV", "Load analysis", "Off-grid systems", "Excel"],
     visuals: [
       {
-        src: "/images/projects-v2/offgrid-demand-solar.png",
+        src: withBasePath("/images/projects-v2/offgrid-demand-solar.png"),
         alt: "Daily photovoltaic supply and household demand profiles used for off-grid battery sizing",
         caption: "Comparison of hourly electricity demand and available solar power.",
       },
@@ -205,12 +206,12 @@ const projects: Project[] = [
     skills: ["OSeMOSYS", "Energy-system modelling", "Scenario analysis", "Policy analysis", "Data preparation", "Results interpretation"],
     visuals: [
       {
-        src: "/images/projects-v2/ethiopia-resources.png",
+        src: withBasePath("/images/projects-v2/ethiopia-resources.png"),
         alt: "Available energy resources in Ethiopia with estimated exploitation and reserves",
         caption: "Available energy resources in Ethiopia, with estimated levels of exploitation and reserves.",
       },
       {
-        src: "/images/projects-v2/ethiopia-reference-system.png",
+        src: withBasePath("/images/projects-v2/ethiopia-reference-system.png"),
         alt: "Reference energy-system diagram for the Ethiopia electricity scenarios",
         caption: "Reference energy system connecting resources, conversion technologies and electricity demand.",
       },
@@ -235,27 +236,27 @@ const projects: Project[] = [
     skills: ["Thermodynamics", "Non-linear optimisation", "Gas turbines", "Sensitivity analysis", "Environmental economics"],
     visuals: [
       {
-        src: "/images/projects-v2/thermo-schematic.png",
+        src: withBasePath("/images/projects-v2/thermo-schematic.png"),
         alt: "Simplified schematic of the gas-turbine system",
         caption: "Simplified schematic of the gas-turbine system analysed.",
       },
       {
-        src: "/images/projects-v2/thermo-system-description.png",
+        src: withBasePath("/images/projects-v2/thermo-system-description.png"),
         alt: "Gas-turbine system description and flow-number table",
         caption: "System description and flow numbering used in the thermodynamic model.",
       },
       {
-        src: "/images/projects-v2/thermo-efficiency-fuel.png",
+        src: withBasePath("/images/projects-v2/thermo-efficiency-fuel.png"),
         alt: "Electrical efficiency plotted against fuel cost",
         caption: "Electrical efficiency versus fuel cost, excluding emission costs.",
       },
       {
-        src: "/images/projects-v2/thermo-investment-fuel.png",
+        src: withBasePath("/images/projects-v2/thermo-investment-fuel.png"),
         alt: "Total investment cost plotted against fuel cost",
         caption: "Total investment cost versus fuel cost, excluding emission costs.",
       },
       {
-        src: "/images/projects-v2/thermo-efficiency-nox.png",
+        src: withBasePath("/images/projects-v2/thermo-efficiency-nox.png"),
         alt: "Electrical efficiency plotted against nitrogen-oxide cost",
         caption: "Electrical efficiency versus NOx cost.",
       },
@@ -281,7 +282,7 @@ const projects: Project[] = [
     skills: ["Electricity markets", "Multicriteria decision-making", "Market research", "Regulatory analysis", "Grid digitalisation", "DSO analysis"],
     visuals: [
       {
-        src: "/images/projects-v2/engrate-selection.jpg",
+        src: withBasePath("/images/projects-v2/engrate-selection.jpg"),
         alt: "Multicriteria selection process for comparing European power-tariff markets",
         caption: "Market-selection process used to identify, evaluate and rank European countries.",
       },
@@ -313,7 +314,7 @@ const projects: Project[] = [
       "Siemens Energy Challenge 2025 — Winner",
       "Climate-KIC ClimateLaunchpad, Netherlands — Second runner-up",
     ],
-    pitchDeck: "/documents/carbocure-pitch-deck.pdf",
+    pitchDeck: withBasePath("/documents/carbocure-pitch-deck.pdf"),
   },
   {
     number: "09",
@@ -353,12 +354,12 @@ const projects: Project[] = [
     skills: ["Energy auditing", "Biogas", "CHP", "Energy balance", "Efficiency analysis", "Improvement assessment"],
     visuals: [
       {
-        src: "/images/projects-v5/biogas-plant-material-flow-light.jpg",
+        src: withBasePath("/images/projects-v5/biogas-plant-material-flow-light.jpg"),
         alt: "Material-flow diagram for the biogas plant",
         caption: "Material-flow diagram for the biogas plant.",
       },
       {
-        src: "/images/projects-v2/biogas-enreco-plant.jpg",
+        src: withBasePath("/images/projects-v2/biogas-enreco-plant.jpg"),
         alt: "Aerial view of the ENRECO biogas plant in Argentina",
         caption: "ENRECO biogas plant in Argentina, with the main process units identified.",
       },
@@ -383,7 +384,7 @@ const projects: Project[] = [
     skills: ["Data-centre efficiency", "PUE", "HVAC", "Free cooling", "Operational-data analysis", "Energy performance"],
     visuals: [
       {
-        src: "/images/projects-v3/datacentre-energy-flow-formulations.png",
+        src: withBasePath("/images/projects-v3/datacentre-energy-flow-formulations.png"),
         alt: "Data-centre energy-flow diagram with Power Usage Effectiveness and Energy Reuse Effectiveness formulations",
         caption: "Energy-flow diagram with Power Usage Effectiveness (PUE) formulation used in the assessment.",
       },
@@ -409,27 +410,27 @@ const projects: Project[] = [
     skills: ["Battery LCA", "OpenLCA", "ReCiPe", "Chemistry comparison", "Sensitivity analysis", "Environmental interpretation"],
     visuals: [
       {
-        src: "/images/projects-v5/sodium-ion-process-diagram-light.jpg",
+        src: withBasePath("/images/projects-v5/sodium-ion-process-diagram-light.jpg"),
         alt: "Process diagram and key data sources for the sodium-ion battery cell",
         caption: "Process diagram and key data sources for the sodium-ion battery cell analysed.",
       },
       {
-        src: "/images/projects-v2/lca-lithium-process.png",
+        src: withBasePath("/images/projects-v2/lca-lithium-process.png"),
         alt: "Process diagram and key data sources for the lithium-ion battery cell",
         caption: "Process diagram and key data sources for the lithium-ion battery cell analysed.",
       },
       {
-        src: "/images/projects-v2/lca-gwp-comparison.png",
+        src: withBasePath("/images/projects-v2/lca-gwp-comparison.png"),
         alt: "Global-warming-potential comparison between sodium-ion and lithium-ion batteries",
         caption: "Comparison of global warming potential between sodium-ion and lithium-ion batteries.",
       },
       {
-        src: "/images/projects-v2/lca-mineral-scarcity.png",
+        src: withBasePath("/images/projects-v2/lca-mineral-scarcity.png"),
         alt: "Mineral-scarcity comparison between sodium-ion and lithium-ion batteries",
         caption: "Comparison of mineral-scarcity impacts between sodium-ion and lithium-ion batteries.",
       },
       {
-        src: "/images/projects-v2/lca-electricity-mixes.png",
+        src: withBasePath("/images/projects-v2/lca-electricity-mixes.png"),
         alt: "Battery global-warming impacts under different national electricity mixes",
         caption: "Sensitivity of global warming potential to different national electricity mixes.",
       },
@@ -455,12 +456,12 @@ const projects: Project[] = [
     skills: ["Wind-resource assessment", "Wake optimisation", "Grid connection", "AEP", "LCOE", "Pre-feasibility analysis"],
     visuals: [
       {
-        src: "/images/projects-v2/friesland-context.jpg",
+        src: withBasePath("/images/projects-v2/friesland-context.jpg"),
         alt: "Optimal Friesland wind-farm layout in its geographic context",
         caption: "Optimal wind-farm configuration shown in its real-world geographic context.",
       },
       {
-        src: "/images/projects-v2/friesland-layout.jpg",
+        src: withBasePath("/images/projects-v2/friesland-layout.jpg"),
         alt: "Proposed wind-turbine layout and grid-connection route",
         caption: "Proposed wind-turbine layout and grid-connection scheme for the selected site.",
       },
@@ -485,22 +486,22 @@ const projects: Project[] = [
     skills: ["Floating wind", "Hydrodynamics", "MATLAB", "Response amplitude operators", "Structural response", "Marine energy"],
     visuals: [
       {
-        src: "/images/projects-v2/floating-geometry.png",
+        src: withBasePath("/images/projects-v2/floating-geometry.png"),
         alt: "Three-dimensional geometry of the floating wind platform",
         caption: "Three-dimensional geometry of the floating wind platform.",
       },
       {
-        src: "/images/projects-v2/floating-sea-state.jpg",
+        src: withBasePath("/images/projects-v2/floating-sea-state.jpg"),
         alt: "Heatmap of sea-state occurrence",
         caption: "Heatmap showing the annual occurrence of different sea states.",
       },
       {
-        src: "/images/projects-v2/floating-nacelle.jpg",
+        src: withBasePath("/images/projects-v2/floating-nacelle.jpg"),
         alt: "Nacelle acceleration response",
         caption: "Nacelle acceleration response across wave periods.",
       },
       {
-        src: "/images/projects-v2/floating-tower-rao.jpg",
+        src: withBasePath("/images/projects-v2/floating-tower-rao.jpg"),
         alt: "Surge, heave and tower-load response-amplitude operators",
         caption: "Surge, heave and tower-load response-amplitude operators under dynamic conditions.",
       },
@@ -524,7 +525,7 @@ const projects: Project[] = [
       "Built a go-to-market and scale-up roadmap around feedstock partnerships and fuel offtake.",
     ],
     skills: ["Sustainable aviation fuel", "Gasification", "Fischer-Tropsch", "Circular economy", "Market research", "Venture design"],
-    pitchDeck: "/documents/unprint-pitch-deck.pdf",
+    pitchDeck: withBasePath("/documents/unprint-pitch-deck.pdf"),
   },
   {
     number: "16",
@@ -628,27 +629,27 @@ const projects: Project[] = [
     skills: ["Aspen Plus", "Solid oxide fuel cells", "Biogas", "Process modelling", "Techno-economic analysis", "Investment appraisal"],
     visuals: [
       {
-        src: "/images/projects-v2/sofc-aspen.png",
+        src: withBasePath("/images/projects-v2/sofc-aspen.png"),
         alt: "Biogas-fed solid oxide fuel-cell process model in Aspen Plus",
         caption: "Biogas-fed solid oxide fuel-cell process model developed in Aspen Plus.",
       },
       {
-        src: "/images/projects-v2/sofc-capex-present.png",
+        src: withBasePath("/images/projects-v2/sofc-capex-present.png"),
         alt: "Capital-expenditure breakdown for the present-cost scenario",
         caption: "Capital-expenditure breakdown for the present-cost scenario.",
       },
       {
-        src: "/images/projects-v2/sofc-capex-future.png",
+        src: withBasePath("/images/projects-v2/sofc-capex-future.png"),
         alt: "Capital-expenditure breakdown for the future-cost scenario",
         caption: "Capital-expenditure breakdown for the future-cost scenario.",
       },
       {
-        src: "/images/projects-v2/sofc-opex-present.png",
+        src: withBasePath("/images/projects-v2/sofc-opex-present.png"),
         alt: "Operating-expenditure breakdown for the base scenario",
         caption: "Operating-expenditure breakdown for the base scenario.",
       },
       {
-        src: "/images/projects-v2/sofc-opex-future.png",
+        src: withBasePath("/images/projects-v2/sofc-opex-future.png"),
         alt: "Operating-expenditure breakdown for the future scenario",
         caption: "Operating-expenditure breakdown for the future scenario.",
       },
