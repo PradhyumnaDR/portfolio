@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { trackEvent } from "./analytics";
 import { withBasePath } from "./asset-path";
 
 type ProjectCategory = "thesis" | "academic" | "venture";
@@ -726,6 +727,11 @@ export default function ProjectsSection() {
 
   const openProject = (project: Project) => {
     returnFocusRef.current = document.activeElement as HTMLElement | null;
+    trackEvent("project_open", {
+      project_title: project.title,
+      project_category: project.category,
+      project_number: project.number,
+    });
     setSelected(project);
   };
 
@@ -936,6 +942,12 @@ export default function ProjectsSection() {
                     href={selected.report}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={() =>
+                      trackEvent("document_click", {
+                        document_type: "thesis_report",
+                        project_title: selected.title,
+                      })
+                    }
                   >
                     Read the complete thesis report <span aria-hidden="true">↗</span>
                   </a>
@@ -946,6 +958,12 @@ export default function ProjectsSection() {
                     href={selected.pitchDeck}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={() =>
+                      trackEvent("document_click", {
+                        document_type: "pitch_deck",
+                        project_title: selected.title,
+                      })
+                    }
                   >
                     View the pitch deck <span aria-hidden="true">↗</span>
                   </a>
