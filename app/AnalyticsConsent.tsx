@@ -2,28 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-const measurementId = "G-N2C2XP987C";
 const consentKey = "portfolio-analytics-consent";
 
 type Consent = "accepted" | "declined" | null;
-
-function loadAnalytics() {
-  if (window.gtag) return;
-
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = (...args: unknown[]) => window.dataLayer?.push(args);
-  window.gtag("js", new Date());
-  window.gtag("config", measurementId, {
-    anonymize_ip: true,
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-  });
-
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
-  document.head.appendChild(script);
-}
 
 export default function AnalyticsConsent() {
   const [consent, setConsent] = useState<Consent>(null);
@@ -33,7 +14,6 @@ export default function AnalyticsConsent() {
     const savedConsent = window.localStorage.getItem(consentKey) as Consent;
     if (savedConsent === "accepted") {
       setConsent("accepted");
-      loadAnalytics();
       return;
     }
 
@@ -49,7 +29,20 @@ export default function AnalyticsConsent() {
     window.localStorage.setItem(consentKey, choice);
     setConsent(choice);
     setIsOpen(false);
-    if (choice === "accepted") loadAnalytics();
+    window.gtag?.("consent", "update", {
+      analytics_storage: choice === "accepted" ? "granted" : "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+
+    if (choice === "accepted") {
+      window.gtag?.("event", "page_view", {
+        page_title: document.title,
+        page_location: window.location.href,
+        page_path: window.location.pathname,
+      });
+    }
   };
 
   return (
@@ -69,7 +62,7 @@ export default function AnalyticsConsent() {
               type="button"
               onClick={() => choose("declined")}
             >
-              Not now
+              Decline analytics
             </button>
           </div>
         </aside>
@@ -88,4 +81,3 @@ export default function AnalyticsConsent() {
     </>
   );
 }
-
