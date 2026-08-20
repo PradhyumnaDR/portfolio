@@ -160,10 +160,6 @@ const educationItems: EducationItem[] = [
         label: "The National Institute of Engineering",
         href: "https://nie.ac.in/",
       },
-      {
-        label: "View bachelor’s transcript",
-        href: withBasePath("/documents/pradhyumna-bachelor-transcript.pdf"),
-      },
     ],
   },
   {
