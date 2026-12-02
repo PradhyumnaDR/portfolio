@@ -267,7 +267,7 @@ const projects: Project[] = [
     number: "07",
     title: "European power-tariff market-entry assessment",
     type: "Engrate AB · AI Career Hub",
-    category: "academic",
+    category: "industrial",
     description:
       "A multicriteria market-entry study comparing European electricity markets for power-tariff implementation.",
     overview:
