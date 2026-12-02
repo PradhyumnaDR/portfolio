@@ -14,7 +14,21 @@ type Experience = {
 
 const experiences: Experience[] = [
   {
-    dates: "Sep-2025 – Jan-2026",
+    dates: "Nov 2026 - Present",
+    organisation: "NIE–CREST, The National Institute of Engineering",
+    location: "Mysuru, India",
+    role: "Research Associate Volunteer",
+    summary:
+      "At CREST (Centre for Renewable Energy and Sustainable Technologies), I work on renewable energy projects that help communities become self-sufficient in energy. My work includes designing microgrids for tribal areas and exploring how communities can meet their energy needs with locally available resources.",
+    details: [
+      "Community microgrids — I help design systems that combine solar, wind, small hydropower and battery storage to supply electricity in tribal areas.",
+      "Biogas and waste management — I map organic waste sources and assess whether they can support a community biogas plant. I also contribute to work on compact biogas digesters and composting.",
+      "Smart agriculture — I’m developing a digital model of a six-acre farm to study water flow through its irrigation network and understand how the farm uses solar power for pumping.",
+    ],
+    skills: ["Microgrid design", "Biogas feasibility assessment", "Farm water and energy modelling"],
+  },
+  {
+    dates: "Sep 2025 - Jan 2026",
     organisation: "Engrate AB",
     location: "Sweden",
     role: "Consultant",
@@ -37,7 +51,7 @@ const experiences: Experience[] = [
     ],
   },
   {
-    dates: "Feb-2025 – Oct-2025",
+    dates: "Feb 2025 - Oct 2025",
     organisation: "KTH Royal Institute of Technology",
     location: "Sweden",
     role: "Visiting Researcher",
@@ -62,7 +76,7 @@ const experiences: Experience[] = [
     ],
   },
   {
-    dates: "Mar-2025 – Sep-2025",
+    dates: "Mar 2025 - Sep 2025",
     organisation: "reLi Energy GmbH",
     location: "Germany",
     role: "Business Developer",
@@ -86,7 +100,7 @@ const experiences: Experience[] = [
     ],
   },
   {
-    dates: "Jul-2018 – Aug-2023",
+    dates: "Jul 2018 - Aug 2023",
     organisation: "Toyota Kirloskar Motor",
     location: "India",
     role: "Senior Officer",

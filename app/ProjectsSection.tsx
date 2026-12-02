@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { trackEvent } from "./analytics";
 import { withBasePath } from "./asset-path";
 
-type ProjectCategory = "thesis" | "academic" | "venture";
+type ProjectCategory = "industrial" | "academic" | "venture";
 
 type ProjectVisual = {
   src: string;
@@ -38,7 +38,7 @@ const projects: Project[] = [
     number: "01",
     title: "Sodium-ion battery anode LCI and meta-analysis",
     type: "Master’s thesis · KTH and Politecnico di Torino",
-    category: "thesis",
+    category: "academic",
     description:
       "A harmonised inventory database for emerging sodium-ion anodes, connecting laboratory synthesis, electrochemical performance and environmental assessment.",
     overview:
@@ -80,7 +80,7 @@ const projects: Project[] = [
     number: "02",
     title: "Techno-economic feasibility of a hybridised energy system (PV-Battery-Hydrogen) on an island in Eastern Indonesia",
     type: "HDF Energy Asia · EIT InnoEnergy Year 2",
-    category: "academic",
+    category: "industrial",
     description:
       "A hybrid renewable-energy assessment for Indonesia’s Dobo grid, combining solar PV, battery storage and hydrogen.",
     overview:
@@ -116,7 +116,7 @@ const projects: Project[] = [
     number: "03",
     title: "Sustainable Approaches for Carbon Footprint Minimization in the Recycling Process - SAFT Oskarshamn",
     type: "SAFT · EIT InnoEnergy Year 1",
-    category: "academic",
+    category: "industrial",
     description:
       "Decarbonisation pathways for a nickel-cadmium battery-recycling facility in Oskarshamn, Sweden.",
     overview:
@@ -340,7 +340,7 @@ const projects: Project[] = [
     number: "10",
     title: "Biogas plant energy audit",
     type: "Energy Efficiency and Rational Use of Energy · KTH",
-    category: "academic",
+    category: "industrial",
     description:
       "An energy audit of an Argentine biogas CHP plant, with emphasis on performance losses and unused heat.",
     overview:
@@ -659,28 +659,10 @@ const projects: Project[] = [
 ];
 
 const groups = [
-  {
-    category: "thesis" as const,
-    eyebrow: "Research focus",
-    title: "Master’s Thesis",
-    description:
-      "Battery-material synthesis, life-cycle inventory development and environmental assessment.",
-  },
-  {
-    category: "academic" as const,
-    eyebrow: "13 projects",
-    title: "Academic and Industrial Projects",
-    description:
-      "Company-linked and academic work across energy systems, batteries, power engineering, efficiency and techno-economics.",
-  },
-  {
-    category: "venture" as const,
-    eyebrow: "6 projects",
-    title: "Entrepreneurial Projects",
-    description:
-      "Ideas shaped into practical venture concepts through technical research, validation, business models and go-to-market planning.",
-  },
-];
+  { category: "industrial", title: "Industrial Projects", prefix: "I" },
+  { category: "academic", title: "Academic Projects", prefix: "A" },
+  { category: "venture", title: "Entrepreneurial Projects", prefix: "E" },
+] as const;
 
 function ProjectCard({
   project,
@@ -720,6 +702,7 @@ function ProjectCard({
 }
 
 export default function ProjectsSection() {
+  const [activeGroup, setActiveGroup] = useState<(typeof groups)[number] | null>(null);
   const [selected, setSelected] = useState<Project | null>(null);
   const [expandedVisual, setExpandedVisual] = useState<ProjectVisual | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -793,47 +776,46 @@ export default function ProjectsSection() {
           <h2 id="projects-title">Research, engineering, and ventures.</h2>
         </div>
         <p>
-          Open any project for its context, my contribution, methods, outcomes,
+          Open a category and select a project for its context, my contribution, methods, outcomes,
           and the skills I used along the way.
         </p>
       </div>
 
       <div className="project-groups">
-        {groups.map((group) => {
-          const groupProjects = projects.filter(
-            (project) => project.category === group.category,
-          );
-          return (
-            <section
-              className={`project-collection project-collection-${group.category}`}
-              aria-labelledby={`${group.category}-projects-title`}
-              key={group.category}
-            >
-              <div className="project-collection-heading">
-                <div>
-                  <p>{group.eyebrow}</p>
-                  <h3 id={`${group.category}-projects-title`}>{group.title}</h3>
-                </div>
-                <p>{group.description}</p>
-              </div>
-              <div className={`project-grid ${group.category === "thesis" ? "thesis-grid" : ""}`}>
-                {groupProjects.map((project, index) => (
-                  <ProjectCard
-                    key={project.number}
-                    project={project}
-                    label={
-                      group.category === "thesis"
-                        ? "Thesis"
-                        : `${group.category === "academic" ? "A" : "E"}${String(index + 1).padStart(2, "0")}`
-                    }
-                    onOpen={() => openProject(project)}
-                  />
-                ))}
-              </div>
-            </section>
-          );
-        })}
+        {groups.map((group) => (
+          <button
+            type="button"
+            className="project-category"
+            key={group.category}
+            id={`${group.category}-category`}
+            aria-controls="category-projects"
+            aria-expanded={activeGroup === group}
+            onClick={() => setActiveGroup(activeGroup === group ? null : group)}
+          >
+            <span>{group.title.split(" ")[0]}<br />Projects</span>
+          </button>
+        ))}
       </div>
+
+      <section
+        id="category-projects"
+        hidden={!activeGroup}
+        aria-labelledby={activeGroup && `${activeGroup.category}-category` || undefined}
+        className={activeGroup ? `project-collection project-collection-${activeGroup.category}` : undefined}
+      >
+        {activeGroup && (
+          <div className="project-grid">
+            {projects.filter((project) => project.category === activeGroup.category).map((project, index) => (
+              <ProjectCard
+                key={project.number}
+                project={project}
+                label={`${activeGroup.prefix}${String(index + 1).padStart(2, "0")}`}
+                onOpen={() => openProject(project)}
+              />
+            ))}
+          </div>
+        )}
+      </section>
 
       {selected && (
         <div
@@ -893,7 +875,7 @@ export default function ProjectsSection() {
             )}
 
             <div className="project-dialog-block">
-              <h4>{selected.category === "thesis" ? "Study contribution and insights" : "What I worked on"}</h4>
+              <h4>{selected.report ? "Study contribution and insights" : "What I worked on"}</h4>
               <ul>
                 {selected.details.map((detail) => <li key={detail}>{detail}</li>)}
               </ul>
